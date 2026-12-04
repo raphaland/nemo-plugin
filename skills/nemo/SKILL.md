@@ -91,6 +91,30 @@ fi
 "$CLI" read --panel "$panel" --lines 10
 ```
 
+## Badges on your tab
+
+Inside a Nemo pane (`$NEMO_SESSION` is set), `nemo` on the PATH is the
+session program, and `nemo badge` puts short facts under this tab's
+title in Nemo's sidebar. Use it for what the user should see at a glance
+while you work, and only when that helps them:
+
+```bash
+nemo badge set tests "12 passing" --tone green --icon checkmark.circle --source claude
+nemo badge set tests "3 failing" --tone red --icon xmark.circle --source claude
+nemo badge set task "migrating db" --ttl 900 --source claude
+nemo badge clear --source claude          # all of yours, when done
+nemo badge list                           # what this tab shows, from every source
+```
+
+- Always pass `--source claude` (or your agent's name), so your badges
+  don't clash with the user's tools, and clear them when the work ends.
+- Text is at most 48 characters on one line. `--tone` is `neutral`,
+  `green`, `amber`, `red`, `blue` or `violet`. `--icon` is an SF Symbol.
+- `--ttl SECONDS` makes a badge go by itself unless set again.
+- Nemo already shows the git branch and folder: don't repeat them.
+- Up to 8 badges per source on a tab. `nemo api call badge.set '{…}'`
+  takes the same as JSON, with `session` for another tab.
+
 ## Wire protocol
 
 The CLI is a thin client over a unix socket at
