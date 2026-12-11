@@ -51,7 +51,10 @@ commands.
 "$NEMO" icon [--use theme] [--case-top '#RRGGBB'] [--reset]  # Dock icon and its colors
 "$NEMO" install-cli                       # put `nemo` on PATH
 "$NEMO" install-hooks                     # exact Claude Code state via hooks
-"$NEMO" install-mcp                       # register nemo as MCP tools
+"$NEMO" install-mcp [--agent codex]       # register nemo as MCP tools
+"$NEMO" install-skill [--agent codex]     # this skill, where the agent reads skills (codex, gemini: ~/.agents/skills)
+"$NEMO" agents                            # which agents have hooks, MCP, the skill
+"$NEMO" keys                              # reread keybindings.json, list its problems
 
 ```
 
